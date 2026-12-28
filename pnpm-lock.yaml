@@ -53,6 +53,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.1.2(vite@8.3.5(@types/node@26.6.6)(jiti@2.7.0))
+      astryx-skeuomorphic:
+        specifier: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934
+        version: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934(@astryxdesign/cli@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@astryxdesign/theme-neutral@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)))(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.66.0
         version: 1.66.0(@types/react@19.3.0)(react@19.3.1)
@@ -679,6 +682,17 @@ packages:
   ast-types@0.16.3:
     resolution: {integrity: sha512-FvWoWYfSCM6kRxCSH+MGLHIKKGRL6A6AW7Zek2O32REPQRdg131428uRTKMBYAeRd3XXAaHDS60Wpri7CdKDrA==}
     engines: {node: '>=4'}
+
+  astryx-skeuomorphic@https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934:
+    resolution: {gitHosted: true, integrity: sha512-cJw5OLK0oksUV1IsDnZ05Nh0DaqPdgexAOesT6FHIyiCsUJhLXEmoRI6+0dMana/phRlxMO4Dm9nsR214oodhQ==, tarball: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934}
+    version: 0.1.0
+    peerDependencies:
+      '@astryxdesign/cli': '>=0.6.4'
+      '@astryxdesign/core': ^0.7.0
+      react: '>=18'
+    peerDependenciesMeta:
+      '@astryxdesign/cli':
+        optional: true
 
   baseline-browser-mapping@2.10.40:
     resolution: {integrity: sha512-BSSLZ9/Cjjv7Gtj5B68ZzXcXUg8iOf3fme+FCuh8rC/Go+Kmh8cox7M3A8dolou16s64QjLPOSdngh7GxXvkSw==}
@@ -1947,6 +1961,13 @@ snapshots:
   ast-types@0.16.3:
     dependencies:
       tslib: 2.8.1
+
+  astryx-skeuomorphic@https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934(@astryxdesign/cli@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@astryxdesign/theme-neutral@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)))(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+    dependencies:
+      '@astryxdesign/core': 0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    optionalDependencies:
+      '@astryxdesign/cli': 0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@astryxdesign/theme-neutral@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))
 
   baseline-browser-mapping@2.10.40: {}
 

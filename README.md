@@ -56,7 +56,7 @@ Every template is one `.tsx` file with no imports from other templates. Open it 
 - **Collections** are hand-picked sets: Ecommerce, Small Business, Dashboards, AI & Agents, Mobile, Marketing and Interactive.
 - **Component filter** shows every template that uses `BottomSheet`, `Table` or any other Astryx component. It combines with collections, categories and search.
 - **Each template** has a live preview at desktop or phone width, its source, and an Info tab with the CLI command, its components and related templates.
-- **Themes**: the palette button shows any template in one of Astryx's own themes, and back in its original.
+- **Themes**: the palette button shows any template in one of Astryx's own themes, a skeuomorphic one, or back in its original.
 - **Docs** cover setup, a component index counted from the templates, the design tokens with live values, responsive patterns, and how to write a template.
 
 Everything has a link:
@@ -70,7 +70,7 @@ Everything has a link:
 | `#/docs/tokens` | A docs section |
 | `?q=invoice` | The gallery with a search filled in |
 | `?embed=1#storefront-browse` | A template alone, with no gallery around it |
-| `?embed=1&theme=butter#storefront-browse` | A template in one of Astryx's themes: `neutral`, `butter`, `chocolate`, `matcha`, `stone`, `gothic` or `y2k` |
+| `?embed=1&theme=butter#storefront-browse` | A template in one of Astryx's themes: `neutral`, `butter`, `chocolate`, `matcha`, `stone`, `gothic` or `y2k`. For a [skeuomorphic](https://github.com/cixzhang/astryx-skeuomorphic) one: `skeu-bakery`, `skeu-bubble`, `skeu-butter`, `skeu-cardstock`, `skeu-clouds`, `skeu-holiday`, `skeu-neon` or `skeu-pottery` |
 | `?scheme=dark` | A forced theme: `light`, `dark` or `system`. Works with `?embed=1` too |
 
 ## Run it locally

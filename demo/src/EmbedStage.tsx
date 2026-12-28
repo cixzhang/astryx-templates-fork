@@ -43,7 +43,8 @@ class TemplateBoundary extends Component<{children: ReactNode}, {hasFailed: bool
  * queries, viewport units and fixed elements resolve against the frame it is
  * shown in. `&scheme=light|dark|system` sets light or dark and `&theme=butter`
  * the theme; the gallery can change both later without a reload. Without a
- * theme, a template is shown in its own (see `templateThemes.ts`).
+ * theme, a template is shown in its own (see `templateThemes.ts`). Only going in
+ * or out of the skeuomorphic themes starts the template again.
  */
 export function EmbedStage() {
   const requested = decodeURIComponent(window.location.hash.replace(/^#/, ''));
@@ -85,7 +86,13 @@ export function EmbedStage() {
     <TemplateBoundary>
       <Suspense fallback={null}>
         <Theme theme={stage.theme} mode={mode}>
-          <Template />
+          {stage.Skeu ? (
+            <stage.Skeu look={stage.look}>
+              <Template />
+            </stage.Skeu>
+          ) : (
+            <Template />
+          )}
         </Theme>
         <ReadySignal />
       </Suspense>

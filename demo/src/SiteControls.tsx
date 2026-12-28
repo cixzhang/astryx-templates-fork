@@ -87,6 +87,13 @@ interface ThemePickerProps {
   onChange: (next: ThemeId) => void;
 }
 
+const themeOptions = (group: string | undefined) =>
+  THEMES.filter(theme => ('group' in theme ? theme.group : undefined) === group).map(theme => (
+    <option key={theme.id} value={theme.id}>
+      {theme.label}
+    </option>
+  ));
+
 /** Which Astryx theme the preview wears. A native select under an icon, so a phone gets its own picker. */
 export function ThemePicker({value, onChange}: ThemePickerProps) {
   const label = THEMES.find(theme => theme.id === value)?.label;
@@ -102,11 +109,8 @@ export function ThemePicker({value, onChange}: ThemePickerProps) {
         onChange={event => {
           if (isThemeId(event.target.value)) onChange(event.target.value);
         }}>
-        {THEMES.map(theme => (
-          <option key={theme.id} value={theme.id}>
-            {theme.label}
-          </option>
-        ))}
+        {themeOptions(undefined)}
+        <optgroup label="Skeuomorphic">{themeOptions('Skeuomorphic')}</optgroup>
       </select>
     </span>
   );

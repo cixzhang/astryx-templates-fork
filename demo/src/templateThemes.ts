@@ -1,8 +1,10 @@
 import type {DefinedTheme} from '@astryxdesign/core/theme';
+import type {Look, Skeu} from 'astryx-skeuomorphic';
 
 import {astryxTheme} from './astryxTheme.js';
+import type {SkeuomorphicId} from './themes/skeuomorphic';
 
-/** `own` is the theme a template is made for. The others are Astryx's. */
+/** `own` is the theme a template is made for. Those with no group are Astryx's. */
 export const THEMES = [
   {id: 'own', label: 'Original'},
   {id: 'neutral', label: 'Neutral'},
@@ -12,6 +14,14 @@ export const THEMES = [
   {id: 'stone', label: 'Stone'},
   {id: 'gothic', label: 'Gothic (dark only)'},
   {id: 'y2k', label: 'Y2K'},
+  {id: 'skeu-bakery', label: 'Bakery', group: 'Skeuomorphic'},
+  {id: 'skeu-bubble', label: 'Bubble', group: 'Skeuomorphic'},
+  {id: 'skeu-butter', label: 'Butter in wax paper', group: 'Skeuomorphic'},
+  {id: 'skeu-cardstock', label: 'Cardstock', group: 'Skeuomorphic'},
+  {id: 'skeu-clouds', label: 'Clouds', group: 'Skeuomorphic'},
+  {id: 'skeu-holiday', label: 'Holiday', group: 'Skeuomorphic'},
+  {id: 'skeu-neon', label: 'Neon (dark only)', group: 'Skeuomorphic'},
+  {id: 'skeu-pottery', label: 'Pottery', group: 'Skeuomorphic'},
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]['id'];
@@ -23,6 +33,9 @@ export interface StageTheme {
   theme: DefinedTheme;
   /** Set when the theme looks the same in light and dark. */
   onlyMode?: 'light' | 'dark';
+  /** Set for the themes that draw their material: what draws it, and how. */
+  Skeu?: typeof Skeu;
+  look?: Look;
 }
 
 /**
@@ -36,7 +49,7 @@ const TEMPLATE_THEMES: Record<string, () => Promise<{default: DefinedTheme}>> = 
 };
 
 // Nothing is fetched until a theme is chosen.
-const ASTRYX_THEMES: Record<Exclude<ThemeId, 'own'>, () => Promise<StageTheme>> = {
+const ASTRYX_THEMES: Record<Exclude<ThemeId, 'own' | `skeu-${string}`>, () => Promise<StageTheme>> = {
   neutral: async () => ({theme: (await import('./themes/astryx/neutral')).neutralTheme}),
   butter: async () => ({theme: (await import('./themes/astryx/butter')).butterTheme}),
   chocolate: async () => ({theme: (await import('./themes/astryx/chocolate')).chocolateTheme}),
@@ -49,7 +62,13 @@ const ASTRYX_THEMES: Record<Exclude<ThemeId, 'own'>, () => Promise<StageTheme>> 
   y2k: async () => ({theme: (await import('./themes/astryx/y2k')).y2kTheme}),
 };
 
+const isSkeuomorphic = (id: ThemeId): id is `skeu-${SkeuomorphicId}` => id.startsWith('skeu-');
+
 export async function loadTheme(templateId: string, themeId: ThemeId): Promise<StageTheme> {
+  if (isSkeuomorphic(themeId)) {
+    const {loadSkeuomorphic} = await import('./themes/skeuomorphic');
+    return loadSkeuomorphic(themeId.slice('skeu-'.length) as SkeuomorphicId);
+  }
   if (themeId !== 'own') return ASTRYX_THEMES[themeId]();
   if (!Object.hasOwn(TEMPLATE_THEMES, templateId)) return {theme: astryxTheme};
   return {theme: (await TEMPLATE_THEMES[templateId]()).default};
