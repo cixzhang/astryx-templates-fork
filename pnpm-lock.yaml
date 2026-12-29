@@ -54,8 +54,8 @@ importers:
         specifier: ^6.1.2
         version: 6.1.2(vite@8.3.5(@types/node@26.6.6)(jiti@2.7.0))
       astryx-skeuomorphic:
-        specifier: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934
-        version: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934(@astryxdesign/cli@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@astryxdesign/theme-neutral@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)))(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/2c3784f5658301376418e7e0dc9400522535c815
+        version: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/2c3784f5658301376418e7e0dc9400522535c815(@astryxdesign/cli@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@astryxdesign/theme-neutral@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)))(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.66.0
         version: 1.66.0(@types/react@19.3.0)(react@19.3.1)
@@ -683,8 +683,8 @@ packages:
     resolution: {integrity: sha512-FvWoWYfSCM6kRxCSH+MGLHIKKGRL6A6AW7Zek2O32REPQRdg131428uRTKMBYAeRd3XXAaHDS60Wpri7CdKDrA==}
     engines: {node: '>=4'}
 
-  astryx-skeuomorphic@https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934:
-    resolution: {gitHosted: true, integrity: sha512-cJw5OLK0oksUV1IsDnZ05Nh0DaqPdgexAOesT6FHIyiCsUJhLXEmoRI6+0dMana/phRlxMO4Dm9nsR214oodhQ==, tarball: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934}
+  astryx-skeuomorphic@https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/2c3784f5658301376418e7e0dc9400522535c815:
+    resolution: {gitHosted: true, integrity: sha512-qntDrUa/IleBJw8bZxpiDtXde9EP2XLrbxlhkaEAfsv0PhW7DNLHHbyDs1DIAgKaiB9zAUtGzvgjRPaXN8qc2A==, tarball: https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/2c3784f5658301376418e7e0dc9400522535c815}
     version: 0.1.0
     peerDependencies:
       '@astryxdesign/cli': '>=0.6.4'
@@ -1962,7 +1962,7 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  astryx-skeuomorphic@https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/4d5fe102b013a7b0673da9c2de8f038eaf5d4934(@astryxdesign/cli@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@astryxdesign/theme-neutral@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)))(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  astryx-skeuomorphic@https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/2c3784f5658301376418e7e0dc9400522535c815(@astryxdesign/cli@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@astryxdesign/theme-neutral@0.7.5(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)))(@astryxdesign/core@0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@astryxdesign/core': 0.7.5(@stylexjs/stylex@0.19.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
