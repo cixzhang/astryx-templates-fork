@@ -1,4 +1,4 @@
-import {Skeu} from 'astryx-skeuomorphic';
+import {mountSkeu} from 'astryx-skeuomorphic';
 import type {Look} from 'astryx-skeuomorphic';
 import type {DefinedTheme} from '@astryxdesign/core/theme';
 
@@ -90,5 +90,5 @@ export type SkeuomorphicId = keyof typeof PARTS;
 /** Each of these is a theme, and a look that draws its material behind the page with WebGL. */
 export async function loadSkeuomorphic(id: SkeuomorphicId): Promise<StageTheme> {
   const {theme, look} = await PARTS[id]();
-  return {theme, Skeu, look, onlyMode: id === 'neon' ? 'dark' : undefined};
+  return {theme, draw: root => mountSkeu(root, {look}), onlyMode: id === 'neon' ? 'dark' : undefined};
 }

@@ -1,4 +1,4 @@
-import {Component, Suspense, useEffect, useState} from 'react';
+import {Component, Suspense, useEffect, useLayoutEffect, useState} from 'react';
 import type {ReactNode} from 'react';
 import {Theme} from '@astryxdesign/core/theme';
 
@@ -43,8 +43,7 @@ class TemplateBoundary extends Component<{children: ReactNode}, {hasFailed: bool
  * queries, viewport units and fixed elements resolve against the frame it is
  * shown in. `&scheme=light|dark|system` sets light or dark and `&theme=butter`
  * the theme; the gallery can change both later without a reload. Without a
- * theme, a template is shown in its own (see `templateThemes.ts`). Only going in
- * or out of the skeuomorphic themes starts the template again.
+ * theme, a template is shown in its own (see `templateThemes.ts`).
  */
 export function EmbedStage() {
   const requested = decodeURIComponent(window.location.hash.replace(/^#/, ''));
@@ -81,18 +80,16 @@ export function EmbedStage() {
     };
   }, [id, themeId]);
 
+  // Drawn from outside, so the template keeps its state when the theme changes.
+  const draw = stage?.draw;
+  useLayoutEffect(() => draw?.(document.getElementById('root')!), [draw]);
+
   if (!stage) return null;
   return (
     <TemplateBoundary>
       <Suspense fallback={null}>
         <Theme theme={stage.theme} mode={mode}>
-          {stage.Skeu ? (
-            <stage.Skeu look={stage.look}>
-              <Template />
-            </stage.Skeu>
-          ) : (
-            <Template />
-          )}
+          <Template />
         </Theme>
         <ReadySignal />
       </Suspense>

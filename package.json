@@ -51,7 +51,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
-    "astryx-skeuomorphic": "https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/2c3784f5658301376418e7e0dc9400522535c815",
+    "astryx-skeuomorphic": "https://codeload.github.com/cixzhang/astryx-skeuomorphic/tar.gz/db7341acf0f6e6b303f6700386e24761338b7008",
     "lucide-react": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

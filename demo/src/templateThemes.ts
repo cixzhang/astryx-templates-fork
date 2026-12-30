@@ -1,5 +1,4 @@
 import type {DefinedTheme} from '@astryxdesign/core/theme';
-import type {Look, Skeu} from 'astryx-skeuomorphic';
 
 import {astryxTheme} from './astryxTheme.js';
 import type {SkeuomorphicId} from './themes/skeuomorphic';
@@ -33,9 +32,8 @@ export interface StageTheme {
   theme: DefinedTheme;
   /** Set when the theme looks the same in light and dark. */
   onlyMode?: 'light' | 'dark';
-  /** Set for the themes that draw their material: what draws it, and how. */
-  Skeu?: typeof Skeu;
-  look?: Look;
+  /** Set for the themes that draw their material: starts drawing around an element, and returns what stops it. */
+  draw?: (root: HTMLElement) => () => void;
 }
 
 /**
